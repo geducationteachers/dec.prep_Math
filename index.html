@@ -616,7 +616,7 @@
 const TEST_NAME = "dec.prep Math M";   // đổi cho mỗi đề — phải trùng tên trong tab KEY, kết thúc bằng "M"
 const TEST_SECTION = "M";
 const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyJcjvbCi9xqa0NR-TGyJvpjvqJkcGHKA-x_uw6kazLVng3jKZgsqJg55ae7pPaYmWO_w/exec";
-const TIME_LIMIT_MINUTES = 85;   // thời gian cho MỖI module
+const TIME_LIMIT_MINUTES = 35;   // thời gian cho MỖI module
 
 /* Sample question data.
    id, domain (internal note only, never shown to students), questionText,
@@ -670,438 +670,183 @@ const ALG = "Algebra", ADV = "Advanced Math", PSD = "Problem-Solving and Data An
 const QUESTIONS = [
   /* ===================== MODULE 1 ===================== */
   { id: 1, module: 1, domain: ALG, type: "mcq",
-    questionText: TBL([i_('x'), i_('y')], [['−3','8'],['1','18'],['5','28'],['9','38']]) + `Which equation is true for every ordered pair in the table?`,
-    image: null, options: [`2<i>y</i> − 5<i>x</i> = 18`, `5<i>y</i> − 2<i>x</i> = 31`, `2<i>y</i> − 5<i>x</i> = 31`, `2<i>y</i> + 5<i>x</i> = 31`], correctKey: "C" },
-
-  { id: 2, module: 1, domain: ADV, type: "mcq",
-    questionText: `A team measured the height <i>h</i> of a moving marker at times <i>t</i> from 0 to 6. Which model best matches the plotted data over this interval?`,
-    image: FIG[2], options: [`<i>h</i> = 90 − 2<i>t</i>`, `<i>h</i> = 90 − 2<i>t</i><sup>2</sup>`, `<i>h</i> = 45 − <i>t</i><sup>2</sup>`, `<i>h</i> = 90 + 2<i>t</i><sup>2</sup>`], correctKey: "B" },
-
-  { id: 3, module: 1, domain: ALG, type: "mcq",
-    questionText: `For a linear function <i>f</i>, <i>f</i>(−3) = 19 and <i>f</i>(5) = −5. Which rule gives <i>f</i>(<i>x</i>)?`,
-    image: null, options: [`<i>f</i>(<i>x</i>) = 10 + 3<i>x</i>`, `<i>f</i>(<i>x</i>) = −5 − 3<i>x</i>`, `<i>f</i>(<i>x</i>) = 19 − 3<i>x</i>`, `<i>f</i>(<i>x</i>) = 10 − 3<i>x</i>`], correctKey: "D" },
-
-  { id: 4, module: 1, domain: PSD, type: "mcq",
-    questionText: `The crowd at a Saturday matinee was 140% of the crowd at Friday’s matinee. If 315 people attended Saturday, how many attended Friday?`,
-    image: null, options: [`225`, `350`, `126`, `441`], correctKey: "A" },
-
-  { id: 5, module: 1, domain: ALG, type: "mcq",
-    questionText: EQ(`4<i>x</i> − <i>y</i> = 13<br>2<i>x</i> + 3<i>y</i> = 9`) + `If the given equations are true, what is the value of 3<i>x</i> + <i>y</i>?`,
-    image: null, options: [`13`, `2`, `22`, `11`], correctKey: "D" },
-
-  { id: 6, module: 1, domain: ADV, type: "mcq",
-    questionText: `What is the <i>y</i>-coordinate of the <i>y</i>-intercept of the graph of <i>y</i> = 84(0.7)<sup><i>x</i>+1</sup>?`,
-    image: null, options: [`84`, `58.8`, `120`, `0.7`], correctKey: "B" },
-
-  { id: 7, module: 1, domain: ALG, type: "mcq",
-    questionText: `A line passes through (−2, 9) and (4, 0). What is the change in <i>y</i> for each increase of one unit in <i>x</i> on the line?`,
-    image: null, options: [F('2','3'), F('3','2'), `−` + F('3','2'), `−` + F('2','3')], correctKey: "C" },
-
-  { id: 8, module: 1, domain: ADV, type: "mcq",
-    questionText: `The quantities <i>k</i>, <i>p</i>, and <i>w</i> satisfy <i>k</i> = ` + F('3<i>p</i><sup>2</sup> − 2<i>w</i>','7') + `. Which equation expresses <i>w</i> in terms of <i>k</i> and <i>p</i>?`,
-    image: null, options: [`<i>w</i> = ` + F('3<i>p</i><sup>2</sup> − 7<i>k</i>','2'), `<i>w</i> = 3<i>p</i><sup>2</sup> − 14<i>k</i>`, `<i>w</i> = ` + F('7<i>k</i> − 3<i>p</i><sup>2</sup>','2'), `<i>w</i> = ` + F('3<i>p</i><sup>2</sup> − 2<i>k</i>','7')], correctKey: "A" },
-
-  { id: 9, module: 1, domain: GEO, type: "gridin",
-    questionText: `An equilateral triangular sign has an altitude of 15` + SQ('3') + ` inches. What is the perimeter of the sign, in inches?`,
-    image: null, correctKey: "90" },
-
-  { id: 10, module: 1, domain: GEO, type: "mcq",
-    questionText: `In triangle <i>JKL</i>, segment <i>MN</i> is parallel to side <i>KL</i>. Angle <i>JNM</i> is 64°, and angle <i>J</i> is 38°. What is the measure of angle <i>JKL</i>?`,
-    image: FIG[10], options: [`116°`, `78°`, `38°`, `64°`], correctKey: "B" },
-
-  { id: 11, module: 1, domain: ADV, type: "gridin",
-    questionText: `The two roots of <i>x</i><sup>2</sup> + <i>px</i> − 12 = 0 are <i>r</i> and <i>s</i>. The numbers <i>r</i> − 3 and <i>s</i> − 3 are the roots of <i>x</i><sup>2</sup> + 2<i>x</i> − 15 = 0. What is <i>p</i>?`,
-    image: null, correctKey: "-4" },
-
-  { id: 12, module: 1, domain: ADV, type: "mcq",
-    questionText: `The graphs of <i>y</i> = 2(<i>x</i> − 4) and <i>y</i> = (<i>x</i> − 4)<sup>2</sup> meet at two points. What is the larger of the two <i>x</i>-coordinates?`,
-    image: null, options: [`4`, `8`, `2`, `6`], correctKey: "D" },
-
-  { id: 13, module: 1, domain: ADV, type: "mcq",
-    questionText: `The graph of <i>y</i> = <i>g</i>(<i>x</i>) passes through (−4, 7) and (2, −1). What is <i>g</i>(−4) + <i>g</i>(2)?`,
-    image: null, options: [`−8`, `6`, `−2`, `8`], correctKey: "B" },
-
-  { id: 14, module: 1, domain: GEO, type: "mcq",
-    questionText: `The two marked angles form a straight angle. What is the value of <i>u</i>?`,
-    image: FIG[14], options: [`22`, `18`, `23`, `44`], correctKey: "A" },
-
-  { id: 15, module: 1, domain: GEO, type: "mcq",
-    questionText: `A right triangle has legs of 10 centimeters and 14 centimeters. Which expression gives the hypotenuse in centimeters?`,
-    image: null, options: [`4` + SQ('6'), `2` + SQ('6'), `24`, `2` + SQ('74')], correctKey: "D" },
-
-  { id: 16, module: 1, domain: ADV, type: "gridin",
-    questionText: `The line <i>y</i> = <i>mx</i> meets the parabola <i>y</i> = 2<i>x</i><sup>2</sup> + 18 at two distinct points. If <i>m</i> is a negative integer, what is the greatest possible value of <i>m</i>?`,
-    image: null, correctKey: "-13" },
-
-  { id: 17, module: 1, domain: ADV, type: "mcq",
-    questionText: `Which expression is a factorization of 121<i>a</i><sup>2</sup> − 64<i>b</i><sup>2</sup>?`,
-    image: null, options: [`(11<i>a</i> − 8<i>b</i>)(11<i>a</i> + 8<i>b</i>)`, `(11<i>a</i> − 4<i>b</i>)(11<i>a</i> + 4<i>b</i>)`, `(11<i>a</i> − 8<i>b</i>)<sup>2</sup>`, `(121<i>a</i> − 64<i>b</i>)(<i>a</i> + <i>b</i>)`], correctKey: "A" },
-
-  { id: 18, module: 1, domain: ALG, type: "mcq",
-    questionText: `A point on the vertical line <i>x</i> = 11 also satisfies <i>x</i> = 2<i>y</i> − 1. What is its <i>y</i>-coordinate?`,
-    image: null, options: [`10`, `5`, `23`, `6`], correctKey: "D" },
-
-  { id: 19, module: 1, domain: ADV, type: "mcq",
-    questionText: `Let <i>f</i>(<i>x</i>) = 2<i>x</i><sup>2</sup> + 20<i>x</i> + 57. At which input <i>x</i> does the function <i>g</i>(<i>x</i>) = <i>f</i>(2<i>x</i> − 1) reach its minimum?`,
-    image: null, options: [`−2`, `2`, `−5`, `−3`], correctKey: "A" },
-
-  { id: 20, module: 1, domain: ALG, type: "gridin",
-    questionText: `A roll of canvas has 128 − 3.5<i>n</i> meters left after <i>n</i> identical panels are cut. How many meters of canvas are used for two panels?`,
-    image: null, correctKey: "7" },
-
-  { id: 21, module: 1, domain: PSD, type: "mcq",
-    questionText: `The solid line is a line of best fit for the plotted points. Which equation most closely matches that line?`,
-    image: FIG[21], options: [`<i>y</i> = 22 + 1.5<i>x</i>`, `<i>y</i> = 1.5 − 22<i>x</i>`, `<i>y</i> = 22 − 0.5<i>x</i>`, `<i>y</i> = 22 − 1.5<i>x</i>`], correctKey: "D" },
-
-  { id: 22, module: 1, domain: ALG, type: "gridin",
-    questionText: `In the coordinate plane, the equation 14<i>x</i> + 7<i>y</i> = −28 defines a line. What is its slope?`,
-    image: null, correctKey: "-2" },
-
-  { id: 23, module: 1, domain: GEO, type: "mcq",
-    questionText: `Triangle <i>ABC</i> is right at <i>B</i>. Side <i>BC</i> measures 18 units and angle <i>A</i> has measure <i>θ</i>. Which expression gives the length of <i>AB</i>?`,
-    image: FIG[23], options: [F('18','sin <i>θ</i>'), F('18','tan <i>θ</i>'), `18 tan <i>θ</i>`, `18 cos <i>θ</i>`], correctKey: "B" },
-
-  { id: 24, module: 1, domain: ADV, type: "mcq",
-    questionText: `The curve models the number of theater subscribers <i>t</i> years after a new subscription plan began. How many subscribers does the model assign to the start of the plan?`,
-    image: FIG[24], options: [`675`, `500`, `400`, `200`], correctKey: "C" },
-
-  { id: 25, module: 1, domain: ALG, type: "mcq",
-    questionText: `Which labeled point satisfies both <i>y</i> ≥ <i>x</i> − 2 and <i>y</i> ≤ 6 − <i>x</i>?`,
-    image: FIG[25], options: [`<i>Q</i>`, `<i>P</i>`, `<i>R</i>`, `<i>S</i>`], correctKey: "B" },
-
-  { id: 26, module: 1, domain: ALG, type: "mcq",
     questionText: `A net payment <i>N</i> is calculated as <i>N</i> = <i>G</i> − 12<i>h</i>, where <i>G</i> is the gross payment. Which expression gives <i>h</i>?`,
     image: null, options: [F('<i>N</i> − <i>G</i>','12'), `12(<i>G</i> − <i>N</i>)`, F('<i>G</i> − <i>N</i>','12'), `<i>G</i> − ` + F('<i>N</i>','12')], correctKey: "C" },
 
-  { id: 27, module: 1, domain: ALG, type: "mcq",
-    questionText: `A function satisfies <i>f</i>(<i>t</i>) = 5<i>t</i> − 11. If <i>f</i>(<i>a</i>) = 2<i>a</i> + 7, what is 2<i>a</i>?`,
-    image: null, options: [`18`, `36`, `6`, `12`], correctKey: "D" },
+  { id: 2, module: 1, domain: ADV, type: "mcq",
+    questionText: `Which monomial is equivalent to 6<i>a</i>(−4<i>a</i><sup>2</sup>) for all real values of <i>a</i>?`,
+    image: null, options: [`2<i>a</i><sup>3</sup>`, `−24<i>a</i><sup>2</sup>`, `−10<i>a</i><sup>2</sup>`, `−24<i>a</i><sup>3</sup>`], correctKey: "D" },
 
-  { id: 28, module: 1, domain: ALG, type: "mcq",
-    questionText: `A quantity <i>u</i> satisfies 8<i>u</i> = 96. Without changing <i>u</i>, what is the value of 6<i>u</i>?`,
-    image: null, options: [`12`, `64`, `72`, `80`], correctKey: "C" },
+  { id: 3, module: 1, domain: PSD, type: "mcq",
+    questionText: `The solid line is a line of best fit for the plotted points. Which equation most closely matches that line?`,
+    image: FIG[21], options: [`<i>y</i> = 22 + 1.5<i>x</i>`, `<i>y</i> = 1.5 − 22<i>x</i>`, `<i>y</i> = 22 − 0.5<i>x</i>`, `<i>y</i> = 22 − 1.5<i>x</i>`], correctKey: "D" },
 
-  { id: 29, module: 1, domain: ALG, type: "mcq",
-    questionText: `One side of a rectangular plot lies along the line 3<i>x</i> − 5<i>y</i> = 20. What is the slope of a side perpendicular to this line?`,
-    image: null, options: [F('3','5'), F('5','3'), `−` + F('5','3'), `−` + F('3','5')], correctKey: "C" },
-
-  { id: 30, module: 1, domain: ADV, type: "mcq",
-    questionText: `For <i>x</i> &gt; 0, suppose ` + SQ(F('2','<i>x</i>')) + ` = ` + SQ('50') + `. Which value satisfies the equation?`,
-    image: null, options: [`25`, F('1','25'), F('1','50'), `100`], correctKey: "B" },
-
-  { id: 31, module: 1, domain: ALG, type: "mcq",
-    questionText: `Two measurements satisfy 3<i>x</i> + 2<i>y</i> = 29 and 2<i>x</i> + 3<i>y</i> = 31. What is <i>x</i> + <i>y</i>?`,
-    image: null, options: [`60`, `2`, `12`, `30`], correctKey: "C" },
-
-  { id: 32, module: 1, domain: PSD, type: "mcq",
-    questionText: `A workshop uses brass pins and steel pins in a ratio of 3 brass to 8 steel. If it uses <i>b</i> brass pins, which expression gives the number of steel pins?`,
-    image: null, options: [`<i>b</i> + 5`, `11<i>b</i>`, F('8<i>b</i>','3'), F('3<i>b</i>','8')], correctKey: "C" },
-
-  { id: 33, module: 1, domain: GEO, type: "mcq",
-    questionText: `A rectangular rehearsal floor is 28 feet long and has a perimeter of 92 feet. What is its area, in square feet?`,
-    image: null, options: [`784`, `504`, `1,008`, `252`], correctKey: "B" },
-
-  { id: 34, module: 1, domain: GEO, type: "mcq",
-    questionText: `A small central angle measures ` + F('<i>π</i>','48') + ` radians. A second angle measures 12 times as much. What is the cosine of the second angle?`,
-    image: null, options: [`1`, F('1','2'), F(SQ('2'),'2'), F(SQ('3'),'2')], correctKey: "C" },
-
-  { id: 35, module: 1, domain: PSD, type: "gridin",
-    questionText: `On a field map, one division on the scale represents 360 paces. A trail extends 7.25 divisions on the map. How many paces does the scale assign to the trail?`,
-    image: null, correctKey: "2610" },
-
-  { id: 36, module: 1, domain: PSD, type: "mcq",
-    questionText: `A survey crew has already traveled 27 kilometers when it starts a straight stretch at 48 kilometers per hour. How far, in kilometers, has the crew traveled in total after 45 minutes at that speed?`,
-    image: null, options: [`75`, `36`, `91`, `63`], correctKey: "D" },
-
-  { id: 37, module: 1, domain: ALG, type: "mcq",
-    questionText: `The line 2<i>x</i> − 3<i>y</i> = 7 is graphed. Which of the following equations defines a line that intersects it in exactly one point?<br><br>I. 4<i>x</i> − 6<i>y</i> = 15<br>II. 4<i>x</i> + 6<i>y</i> = 14`,
-    image: null, options: [`Neither I nor II`, `Both I and II`, `I only`, `II only`], correctKey: "D" },
-
-  { id: 38, module: 1, domain: ADV, type: "mcq",
-    questionText: `The terms of a positive sequence are given by <i>A</i>(<i>n</i>) = 80(1.25)<sup><i>n</i>/3</sup>. By what percentage does the term at position 12 exceed the term at position 6?`,
-    image: null, options: [`156.25%`, `50%`, `56.25%`, `25%`], correctKey: "C" },
-
-  { id: 39, module: 1, domain: GEO, type: "mcq",
-    questionText: `In a right triangle, one acute angle measures 35° and the other measures (2<i>k</i> + 1)°. What is the value of <i>k</i>?`,
-    image: null, options: [`28`, `72`, `27`, `54`], correctKey: "C" },
-
-  { id: 40, module: 1, domain: ADV, type: "mcq",
-    questionText: `On the interval −2 ≤ <i>t</i> ≤ 2, a function has values <i>w</i>(<i>t</i>) = (<i>t</i><sup>2</sup> − 4)(<i>t</i> + 5). Which number is outside the set of possible values of <i>w</i>(<i>t</i>) on this interval?`,
-    image: null, options: [`−20`, `6`, `−12`, `0`], correctKey: "B" },
-
-  { id: 41, module: 1, domain: ALG, type: "mcq",
+  { id: 4, module: 1, domain: ALG, type: "mcq",
     questionText: `A straight line passes through the origin and the point (−4, 14). Which equation represents the line?`,
-    image: null, options: [`<i>y</i> = −` + F('7','2') + `<i>x</i>`, `<i>y</i> = ` + F('7','2') + `<i>x</i>`, `<i>y</i> = 14<i>x</i> − 4`, `<i>y</i> = −` + F('2','7') + `<i>x</i>`], correctKey: "A" },
+    image: null, options: [`<i>y</i> = ` + F('7','2') + `<i>x</i>`, `<i>y</i> = −` + F('7','2') + `<i>x</i>`, `<i>y</i> = 14<i>x</i> − 4`, `<i>y</i> = −` + F('2','7') + `<i>x</i>`], correctKey: "B" },
 
-  { id: 42, module: 1, domain: ALG, type: "mcq",
-    questionText: `A technician joins a rod of length <i>a</i> meters to a rod of length <i>b</i> meters, overlapping their ends by 0.4 meter. The joined rod is 6.2 meters long. Which equation represents this measurement?`,
-    image: null, options: [`<i>a</i> − <i>b</i> − 0.4 = 6.2`, `<i>a</i> + <i>b</i> + 0.4 = 6.2`, `0.4(<i>a</i> + <i>b</i>) = 6.2`, `<i>a</i> + <i>b</i> − 0.4 = 6.2`], correctKey: "D" },
+  { id: 5, module: 1, domain: ADV, type: "mcq",
+    questionText: `The product (2<i>z</i> − 3)(<i>z</i> + 7) is zero. Which list includes every possible value of <i>z</i>?`,
+    image: null, options: [`7 and ` + F('2','3'), `7 and −` + F('3','2'), `−7 and ` + F('3','2'), `−7 and 3`], correctKey: "C" },
 
-  { id: 43, module: 1, domain: GEO, type: "mcq",
-    questionText: `A poster is 32 centimeters high. Its width is 7 centimeters less than its height. What area, in square centimeters, does one side of the poster cover?`,
-    image: null, options: [`114`, `1,248`, `800`, `224`], correctKey: "C" },
-
-  { id: 44, module: 1, domain: ALG, type: "mcq",
-    questionText: `A choir concert sold <i>a</i> adult tickets and <i>s</i> student tickets. Together, the sales accounted for 186 tickets. Which equation gives the number of student tickets in terms of the number of adult tickets?`,
-    image: null, options: [`<i>s</i> = <i>a</i> − 186`, `<i>s</i> = 186 − <i>a</i>`, `<i>s</i> = 186 + <i>a</i>`, `<i>s</i> = 186<i>a</i>`], correctKey: "B" },
-
-  { id: 45, module: 1, domain: PSD, type: "mcq",
-    questionText: `A seed exchange filled 84 orders in its first month and 294 orders in its second. The second month’s total was what percentage of the first month’s total?`,
-    image: null, options: [`210%`, `71.4%`, `350%`, `250%`], correctKey: "C" },
-
-  { id: 46, module: 1, domain: ADV, type: "gridin",
-    questionText: `The coordinate grid shows a parabola. What is the <i>y</i>-coordinate of the point where the parabola crosses the <i>y</i>-axis?<img src="${FIG[46]}" alt="Parabola" style="display:block;max-width:235px;width:100%;margin:2px auto 0;">`,
-    image: null, correctKey: "-3" },
-
-  { id: 47, module: 1, domain: ADV, type: "mcq",
-    questionText: `A positive sequence satisfies <i>A</i>(<i>n</i>) = <i>Cb</i><sup><i>n</i>/4</sup>, where <i>C</i> and <i>b</i> are positive constants. The term at position 20 is 1.44 times the term at position 12. By what percentage does a term increase when its position increases by 4?`,
-    image: null, options: [`20%`, `10%`, `22%`, `44%`], correctKey: "A" },
-
-  { id: 48, module: 1, domain: ALG, type: "mcq",
-    questionText: `A printer can operate for up to 144 minutes in a session. Its workload is represented by 3<i>s</i> + 8<i>l</i> ≤ 144, where <i>s</i> and <i>l</i> count small and large posters. What does the coefficient 8 represent?`,
-    image: null, options: [`Each small poster requires 8 minutes of printer time.`, `A session can include at most 8 posters of either size.`, `The printer must finish at least 8 large posters per session.`, `Each large poster requires 8 minutes of printer time.`], correctKey: "D" },
-
-  { id: 49, module: 1, domain: GEO, type: "mcq",
-    questionText: `A square floor tile has side length 1.6<i>u</i> centimeters. A stone border of uniform width <i>u</i> centimeters is added outside all four sides. Which expression gives the area of the tile and border together, in square centimeters?`,
-    image: null, options: [`(1.6<i>u</i>)<sup>2</sup> + 4<i>u</i><sup>2</sup>`, `(3.6<i>u</i>)<sup>2</sup>`, `(2.6<i>u</i>)<sup>2</sup>`, `4(3.6<i>u</i>)`], correctKey: "B" },
-
-  { id: 50, module: 1, domain: PSD, type: "mcq",
-    questionText: `A random sample gives an estimate of 62% for the share of residents who favor a park renovation. The reported margin of error is 3.5 percentage points. Which interval is obtained by applying that margin to the estimate?`,
-    image: null, options: [`60.25% to 63.75%`, `58.5% to 65.5%`, `55% to 69%`, `59.83% to 64.17%`], correctKey: "B" },
-
-  { id: 51, module: 1, domain: ALG, type: "mcq",
-    questionText: `A recording studio charges 36 dollars for a session of up to 2 hours, plus 11 dollars for each additional hour. A technician fee of <i>d</i> dollars is added once. What is the total charge for a session that lasts <i>h</i> whole hours, where <i>h</i> ≥ 2?`,
-    image: null, options: [`36 + 11(<i>h</i> − 2) + <i>d</i>`, `(36 + 11 + <i>d</i>)(<i>h</i> − 2)`, `36(<i>h</i> − 2) + 11 + <i>d</i>`, `36 + 11<i>h</i> + <i>d</i>`], correctKey: "A" },
-
-  { id: 52, module: 1, domain: ADV, type: "gridin",
-    questionText: `If (3<i>x</i> − 5)(<i>x</i> + 4) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> for all <i>x</i>, what is the value of <i>a</i> − <i>b</i> + <i>c</i>?`,
-    image: null, correctKey: "-24" },
-
-  { id: 53, module: 1, domain: ALG, type: "mcq",
-    questionText: `A line rises 7 units for every 18-unit increase in <i>x</i>. Along this line, how much does <i>y</i> increase when <i>x</i> increases by 54 units?`,
-    image: null, options: [`42`, `21`, `18`, `7`], correctKey: "B" },
-
-  { id: 54, module: 1, domain: PSD, type: "mcq",
-    questionText: `The box plot summarizes the lengths, in centimeters, of a set of ribbons. What is the interquartile range, in centimeters?`,
-    image: FIG[54], options: [`28`, `13`, `7`, `31`], correctKey: "B" },
-
-  /* ===================== MODULE 2 ===================== */
-  { id: 55, module: 2, domain: ADV, type: "gridin",
-    questionText: `A machine assigns an input <i>m</i> the output 2<i>m</i><sup>3</sup> − 3<i>m</i>. What output does it assign to −3?`,
-    image: null, correctKey: "-45" },
-
-  { id: 56, module: 2, domain: ALG, type: "mcq",
-    questionText: `A point (<i>x</i>, <i>y</i>) lies on the line <i>y</i> = 3<i>x</i> − 1 and also on the horizontal line <i>y</i> = 14. What is the value of <i>x</i> + <i>y</i>?`,
-    image: null, options: [`5`, `19`, `15`, `29`], correctKey: "B" },
-
-  { id: 57, module: 2, domain: ADV, type: "mcq",
-    questionText: `The parabola <i>y</i> = <i>x</i><sup>2</sup> − 2<i>x</i> + 7 and the line <i>y</i> = 4<i>x</i> − 2 meet at exactly one point. What is the <i>y</i>-coordinate of that point?`,
-    image: null, options: [`7`, `14`, `3`, `10`], correctKey: "D" },
-
-  { id: 58, module: 2, domain: GEO, type: "mcq",
-    questionText: `Triangle <i>WUV</i> has <i>WU</i> = <i>WV</i>. Point <i>D</i> on base ${OL('<i>UV</i>')} satisfies <i>UD</i> : <i>DV</i> = 3 : 5. From <i>D</i>, perpendiculars meet ${OL('<i>UW</i>')} at <i>E</i> and ${OL('<i>VW</i>')} at <i>F</i>. If <i>UE</i> = 9, what is <i>VF</i>?`,
-    image: FIG[58], options: [`15`, `24`, F('27','5'), `12`], correctKey: "A" },
-
-  { id: 59, module: 2, domain: PSD, type: "mcq",
-    questionText: `The box plots summarize two sets of delivery times, in minutes. By how many minutes does the median for Route B exceed the median for Route A?`,
-    image: FIG[59], options: [`3`, `5`, `7`, `10`], correctKey: "C" },
-
-  { id: 60, module: 2, domain: GEO, type: "mcq",
-    questionText: `An isosceles triangle has base 30 and height 20. A square rests on the base, with its two upper vertices on the sloping sides of the triangle. What is the side length of the square?`,
-    image: FIG[60], options: [`12`, F('50','3'), `15`, `10`], correctKey: "A" },
-
-  { id: 61, module: 2, domain: PSD, type: "mcq",
-    questionText: `One shelf contains books with thicknesses of 9, 10, 14, 16, and 22 millimeters. The 14-millimeter book is moved. How does the median thickness of the remaining books compare with the original median?`,
-    image: null, options: [`It is 4 millimeters lower.`, `It is unchanged.`, `It is 1 millimeter higher.`, `It is 1 millimeter lower.`], correctKey: "D" },
-
-  { id: 62, module: 2, domain: ADV, type: "mcq",
-    questionText: `Let <i>f</i>(<i>x</i>) = 3<i>x</i><sup>2</sup> − 24<i>x</i> + 53 and <i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> − 2) + 4. What is the minimum value of <i>g</i>?`,
-    image: null, options: [`13`, `9`, `4`, `5`], correctKey: "B" },
-
-  { id: 63, module: 2, domain: ALG, type: "mcq",
-    questionText: `A number <i>q</i> is reduced by 4 and the result is multiplied by 5. If the final value is 65, what is <i>q</i>?`,
-    image: null, options: [`17`, `9`, `13`, `21`], correctKey: "A" },
-
-  { id: 64, module: 2, domain: PSD, type: "mcq",
-    questionText: `A spinner has 15 equal sectors: 4 green, 6 white, and 5 gold. If the pointer is equally likely to land in any sector, what is the probability that a single spin lands on a sector that is neither white nor gold?`,
-    image: null, options: [F('4','15'), F('9','15'), F('11','15'), F('6','15')], correctKey: "A" },
-
-  { id: 65, module: 2, domain: ADV, type: "mcq",
-    questionText: TBL([i_('x'), i_('g') + '(' + i_('x') + ')'], [['−1','24'],['0','12'],['1','6'],['2','3']]) + `Which function gives all four outputs in the table?`,
-    image: null, options: [`<i>g</i>(<i>x</i>) = 12(2)<sup><i>x</i></sup>`, `<i>g</i>(<i>x</i>) = 12(0.5)<sup><i>x</i></sup>`, `<i>g</i>(<i>x</i>) = 12 − 6<i>x</i>`, `<i>g</i>(<i>x</i>) = 6(0.5)<sup><i>x</i></sup>`], correctKey: "B" },
-
-  { id: 66, module: 2, domain: ADV, type: "gridin",
-    questionText: `The equation 3<i>x</i><sup>2</sup> + <i>px</i> + 12 = 0 has no real solutions. If <i>p</i> is an integer, what is its greatest possible value?`,
-    image: null, correctKey: "11" },
-
-  { id: 67, module: 2, domain: ALG, type: "gridin",
-    questionText: EQ(F('3','4') + `(<i>z</i> + 7) − 5 = ` + F('1','4') + `(<i>z</i> + 7) + 8`) + `If the given equation is true, what is the value of ` + NW('<i>z</i> + 7') + `?`,
-    image: null, correctKey: "26" },
-
-  { id: 68, module: 2, domain: PSD, type: "gridin",
-    questionText: `An organizer needs 119 blank passes and already has 14. Additional passes are sold only in packs of 9. What is the fewest number of packs the organizer must buy?`,
-    image: null, correctKey: "12" },
-
-  { id: 69, module: 2, domain: ALG, type: "gridin",
-    questionText: `The lines <i>y</i> = 5<i>x</i> − 9 and <i>y</i> = 2<i>x</i> + 15 meet at the point (<i>a</i>, <i>b</i>). What is the value of <i>b</i>?`,
-    image: null, correctKey: "31" },
-
-  { id: 70, module: 2, domain: GEO, type: "gridin",
-    questionText: `<img src="${FIG[70]}" alt="Parallel lines" style="display:block;max-width:360px;width:100%;margin:0 auto 10px;">The two horizontal lines are parallel. Using the marked angle of 118°, find <i>x</i>, the degree measure of the angle indicated at the upper intersection.`,
-    image: null, correctKey: "62" },
-
-  { id: 71, module: 2, domain: PSD, type: "gridin",
+  { id: 6, module: 1, domain: PSD, type: "gridin",
     questionText: `A press prints 225 labels in 15 minutes at a steady rate. How many labels will it print in two-thirds of an hour?`,
     image: null, correctKey: "600" },
 
-  { id: 72, module: 2, domain: PSD, type: "mcq",
+  { id: 7, module: 1, domain: ALG, type: "mcq",
+    questionText: `A printer can operate for up to 144 minutes in a session. Its workload is represented by 3<i>s</i> + 8<i>l</i> ≤ 144, where <i>s</i> and <i>l</i> count small and large posters. What does the coefficient 8 represent?`,
+    image: null, options: [`Each small poster requires 8 minutes of printer time.`, `A session can include at most 8 posters of either size.`, `The printer must finish at least 8 large posters per session.`, `Each large poster requires 8 minutes of printer time.`], correctKey: "D" },
+
+  { id: 8, module: 1, domain: ADV, type: "mcq",
+    questionText: `A team measured the height <i>h</i> of a moving marker at times <i>t</i> from 0 to 6. Which model best matches the plotted data over this interval?`,
+    image: FIG[2], options: [`<i>h</i> = 90 − 2<i>t</i>`, `<i>h</i> = 90 − 2<i>t</i><sup>2</sup>`, `<i>h</i> = 45 − <i>t</i><sup>2</sup>`, `<i>h</i> = 90 + 2<i>t</i><sup>2</sup>`], correctKey: "B" },
+
+  { id: 9, module: 1, domain: GEO, type: "mcq",
+    questionText: `In triangle <i>JKL</i>, segment <i>MN</i> is parallel to side <i>KL</i>. Angle <i>JNM</i> is 64°, and angle <i>J</i> is 38°. What is the measure of angle <i>JKL</i>?`,
+    image: FIG[10], options: [`116°`, `78°`, `38°`, `64°`], correctKey: "B" },
+
+  { id: 10, module: 1, domain: ADV, type: "gridin",
+    questionText: `The coordinate grid shows a parabola. What is the <i>y</i>-coordinate of the point where the parabola crosses the <i>y</i>-axis?<img src="${FIG[46]}" alt="Parabola" style="display:block;max-width:235px;width:100%;margin:2px auto 0;">`,
+    image: null, correctKey: "-3" },
+
+  { id: 11, module: 1, domain: ALG, type: "mcq",
+    questionText: TBL([i_('x'), i_('y')], [['−3','8'],['1','18'],['5','28'],['9','38']]) + `Which equation is true for every ordered pair in the table?`,
+    image: null, options: [`2<i>y</i> − 5<i>x</i> = 18`, `5<i>y</i> − 2<i>x</i> = 31`, `2<i>y</i> − 5<i>x</i> = 31`, `2<i>y</i> + 5<i>x</i> = 31`], correctKey: "C" },
+
+  { id: 12, module: 1, domain: PSD, type: "mcq",
+    questionText: `In a shipment, 35% of the baskets are woven from willow. The other 260 baskets are woven from reed. How many willow baskets are in the shipment?`,
+    image: null, options: [`400`, `91`, `169`, `140`], correctKey: "D" },
+
+  { id: 13, module: 1, domain: ALG, type: "gridin",
+    questionText: `The lines <i>y</i> = 5<i>x</i> − 9 and <i>y</i> = 2<i>x</i> + 15 meet at the point (<i>a</i>, <i>b</i>). What is the value of <i>b</i>?`,
+    image: null, correctKey: "31" },
+
+  { id: 14, module: 1, domain: ADV, type: "mcq",
+    questionText: TBL([i_('x'), i_('g') + '(' + i_('x') + ')'], [['−1','24'],['0','12'],['1','6'],['2','3']]) + `Which function gives all four outputs in the table?`,
+    image: null, options: [`<i>g</i>(<i>x</i>) = 12(2)<sup><i>x</i></sup>`, `<i>g</i>(<i>x</i>) = 12(0.5)<sup><i>x</i></sup>`, `<i>g</i>(<i>x</i>) = 12 − 6<i>x</i>`, `<i>g</i>(<i>x</i>) = 6(0.5)<sup><i>x</i></sup>`], correctKey: "B" },
+
+  { id: 15, module: 1, domain: ALG, type: "mcq",
+    questionText: `Which labeled point satisfies both <i>y</i> ≥ <i>x</i> − 2 and <i>y</i> ≤ 6 − <i>x</i>?`,
+    image: FIG[25], options: [`<i>Q</i>`, `<i>P</i>`, `<i>R</i>`, `<i>S</i>`], correctKey: "B" },
+
+  { id: 16, module: 1, domain: PSD, type: "mcq",
+    questionText: `The box plots summarize two sets of delivery times, in minutes. By how many minutes does the median for Route B exceed the median for Route A?`,
+    image: FIG[59], options: [`3`, `5`, `7`, `10`], correctKey: "C" },
+
+  { id: 17, module: 1, domain: GEO, type: "mcq",
+    questionText: `Triangle <i>ABC</i> is right at <i>B</i>. Side <i>BC</i> measures 18 units and angle <i>A</i> has measure <i>θ</i>. Which expression gives the length of <i>AB</i>?`,
+    image: FIG[23], options: [F('18','sin <i>θ</i>'), F('18','tan <i>θ</i>'), `18 tan <i>θ</i>`, `18 cos <i>θ</i>`], correctKey: "B" },
+
+  { id: 18, module: 1, domain: ADV, type: "gridin",
+    questionText: `If (3<i>x</i> − 5)(<i>x</i> + 4) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> for all <i>x</i>, what is the value of <i>a</i> − <i>b</i> + <i>c</i>?`,
+    image: null, correctKey: "-24" },
+
+  { id: 19, module: 1, domain: ALG, type: "mcq",
+    questionText: `A recording studio charges 36 dollars for a session of up to 2 hours, plus 11 dollars for each additional hour. A technician fee of <i>d</i> dollars is added once. What is the total charge for a session that lasts <i>h</i> whole hours, where <i>h</i> ≥ 2?`,
+    image: null, options: [`36 + 11(<i>h</i> − 2) + <i>d</i>`, `(36 + 11 + <i>d</i>)(<i>h</i> − 2)`, `36(<i>h</i> − 2) + 11 + <i>d</i>`, `36 + 11<i>h</i> + <i>d</i>`], correctKey: "A" },
+
+  { id: 20, module: 1, domain: ADV, type: "mcq",
+    questionText: `The larger root of <i>x</i><sup>2</sup> + 6<i>x</i> = 8 is equal to which expression?`,
+    image: null, options: [`−3 + ` + SQ('17'), `−3 − ` + SQ('17'), `−3 + ` + SQ('8'), `3 + ` + SQ('17')], correctKey: "A" },
+
+  { id: 21, module: 1, domain: GEO, type: "gridin",
+    questionText: `An equilateral triangular sign has an altitude of 15` + SQ('3') + ` inches. What is the perimeter of the sign, in inches?`,
+    image: null, correctKey: "90" },
+
+  { id: 22, module: 1, domain: ALG, type: "gridin",
+    questionText: EQ(F('3<i>b</i> − 2','5') + ` + ` + F('3<i>b</i> − 2','2') + ` = 21`) + `For a real number <i>b</i>, the given equation is true. What is the value of ` + NW('3<i>b</i> − 2') + `?`,
+    image: null, correctKey: "30" },
+
+  /* ===================== MODULE 2 ===================== */
+  { id: 23, module: 2, domain: ALG, type: "mcq",
+    questionText: `A scale reading <i>r</i> and a dial setting <i>y</i> are related by 3 − <i>y</i> = 4<i>r</i>. When the reading is −6, what is the value of <i>y</i> − 2?`,
+    image: null, options: [`19`, `29`, `23`, `25`], correctKey: "D" },
+
+  { id: 24, module: 2, domain: ADV, type: "mcq",
+    questionText: `The quantities <i>k</i>, <i>p</i>, and <i>w</i> satisfy <i>k</i> = ` + F('3<i>p</i><sup>2</sup> − 2<i>w</i>','7') + `. Which equation expresses <i>w</i> in terms of <i>k</i> and <i>p</i>?`,
+    image: null, options: [`<i>w</i> = ` + F('3<i>p</i><sup>2</sup> − 7<i>k</i>','2'), `<i>w</i> = 3<i>p</i><sup>2</sup> − 14<i>k</i>`, `<i>w</i> = ` + F('7<i>k</i> − 3<i>p</i><sup>2</sup>','2'), `<i>w</i> = ` + F('3<i>p</i><sup>2</sup> − 2<i>k</i>','7')], correctKey: "A" },
+
+  { id: 25, module: 2, domain: GEO, type: "mcq",
+    questionText: `A circle has equation <i>x</i><sup>2</sup> + 8<i>x</i> + <i>y</i><sup>2</sup> − 6<i>y</i> = 24. What is the length of its diameter?`,
+    image: null, options: [`7`, `49`, `10`, `14`], correctKey: "D" },
+
+  { id: 26, module: 2, domain: ALG, type: "mcq",
+    questionText: `A system contains the equation 4<i>x</i> − 6<i>y</i> = 18. Which second equation would make the system have no solution?`,
+    image: null, options: [`4<i>x</i> − 3<i>y</i> = 18`, `2<i>x</i> − 3<i>y</i> = 5`, `2<i>x</i> − 3<i>y</i> = 9`, `2<i>x</i> + 3<i>y</i> = 9`], correctKey: "B" },
+
+  { id: 27, module: 2, domain: ALG, type: "gridin",
+    questionText: EQ(F('3','4') + `(<i>z</i> + 7) − 5 = ` + F('1','4') + `(<i>z</i> + 7) + 8`) + `If the given equation is true, what is the value of ` + NW('<i>z</i> + 7') + `?`,
+    image: null, correctKey: "26" },
+
+  { id: 28, module: 2, domain: PSD, type: "mcq",
+    questionText: `Two wetlands were surveyed for nesting pairs. Marsh A had 2,880 pairs at a density of 48 pairs per square kilometer. Marsh B had 2,700 pairs at 75 pairs per square kilometer. The area of A was how many times the area of B?`,
+    image: null, options: [F('16','15'), F('25','16'), F('3','5'), F('5','3')], correctKey: "D" },
+
+  { id: 29, module: 2, domain: ALG, type: "mcq",
+    questionText: `The line 2<i>x</i> − 3<i>y</i> = 7 is graphed. Which of the following equations defines a line that intersects it in exactly one point?<br><br>I. 4<i>x</i> − 6<i>y</i> = 15<br>II. 4<i>x</i> + 6<i>y</i> = 14`,
+    image: null, options: [`Neither I nor II`, `Both I and II`, `I only`, `II only`], correctKey: "D" },
+
+  { id: 30, module: 2, domain: ADV, type: "mcq",
+    questionText: `Let <i>f</i>(<i>x</i>) = 2<i>x</i><sup>2</sup> + 20<i>x</i> + 57. At which input <i>x</i> does the function <i>g</i>(<i>x</i>) = <i>f</i>(2<i>x</i> − 1) reach its minimum?`,
+    image: null, options: [`−2`, `2`, `−5`, `−3`], correctKey: "A" },
+
+  { id: 31, module: 2, domain: GEO, type: "mcq",
+    questionText: `A small central angle measures ` + F('<i>π</i>','48') + ` radians. A second angle measures 12 times as much. What is the cosine of the second angle?`,
+    image: null, options: [`1`, F('1','2'), F(SQ('2'),'2'), F(SQ('3'),'2')], correctKey: "C" },
+
+  { id: 32, module: 2, domain: PSD, type: "gridin",
+    questionText: `At a museum, 40% of all tickets are sold online and the rest at the door. Of the online tickets, 18% are for evening entry. Of the door tickets, 7% are for evening entry. What percentage of all tickets are for evening entry? (Enter the number without the percent sign.)`,
+    image: null, correctKey: ["57/5", "11.4", "11.40"] },
+
+  { id: 33, module: 2, domain: ALG, type: "mcq",
+    questionText: `The Fahrenheit and Celsius scales satisfy <i>F</i> = ` + F('9','5') + `<i>C</i> + 32. If a temperature falls by 25.2 degrees Fahrenheit, by how many degrees Celsius does it fall?`,
+    image: null, options: [`45.36`, `14`, `20`, `4`], correctKey: "B" },
+
+  { id: 34, module: 2, domain: ADV, type: "mcq",
+    questionText: `A positive sequence satisfies <i>A</i>(<i>n</i>) = <i>Cb</i><sup><i>n</i>/4</sup>, where <i>C</i> and <i>b</i> are positive constants. The term at position 20 is 1.44 times the term at position 12. By what percentage does a term increase when its position increases by 4?`,
+    image: null, options: [`20%`, `10%`, `22%`, `44%`], correctKey: "A" },
+
+  { id: 35, module: 2, domain: ALG, type: "mcq",
+    questionText: `For which values of <i>x</i> is there at least one real number <i>y</i> satisfying both <i>y</i> ≥ <i>x</i> + 5 and <i>y</i> &lt; 17 − 2<i>x</i>?`,
+    image: null, options: [`<i>x</i> &gt; 4`, `<i>x</i> &lt; 12`, `<i>x</i> &lt; 4`, `<i>x</i> ≤ 4`], correctKey: "C" },
+
+  { id: 36, module: 2, domain: GEO, type: "mcq",
+    questionText: `An isosceles triangle has base 30 and height 20. A square rests on the base, with its two upper vertices on the sloping sides of the triangle. What is the side length of the square?`,
+    image: FIG[60], options: [`12`, F('50','3'), `15`, `10`], correctKey: "A" },
+
+  { id: 37, module: 2, domain: ADV, type: "gridin",
+    questionText: `The two roots of <i>x</i><sup>2</sup> + <i>px</i> − 12 = 0 are <i>r</i> and <i>s</i>. The numbers <i>r</i> − 3 and <i>s</i> − 3 are the roots of <i>x</i><sup>2</sup> + 2<i>x</i> − 15 = 0. What is <i>p</i>?`,
+    image: null, correctKey: "-4" },
+
+  { id: 38, module: 2, domain: PSD, type: "mcq",
     questionText: `<div style="text-align:center;font-weight:bold;margin-bottom:4px;">Library visits by length</div>` + TBL(['Visit length (min)','5–9','10–14','15–19','20–24','25–29'], [['<b>Frequency</b>','4','9','7','6','4']])
       + `A librarian recorded each visit length to the nearest whole minute. Based only on the grouped data, what is the greatest possible percentage of visits that lasted more than 17 minutes, to the nearest whole percent?`,
     image: null, options: [`43%`, `33%`, `67%`, `57%`], correctKey: "D" },
 
-  { id: 73, module: 2, domain: GEO, type: "gridin",
-    questionText: `A right prism has a square base, a height of 18 centimeters, and a volume of 1,458 cubic centimeters. What is the side length of the base, in centimeters?`,
-    image: null, correctKey: "9" },
-
-  { id: 74, module: 2, domain: PSD, type: "gridin",
-    questionText: `At a museum, 40% of all tickets are sold online and the rest at the door. Of the online tickets, 18% are for evening entry. Of the door tickets, 7% are for evening entry. What percentage of all tickets are for evening entry? (Enter the number without the percent sign.)`,
-    image: null, correctKey: "11.4" },
-
-  { id: 75, module: 2, domain: GEO, type: "mcq",
-    questionText: `An exterior angle of a triangle measures 131°. One interior angle not adjacent to this exterior angle measures 48°. What is the measure of the other interior angle not adjacent to it?`,
-    image: null, options: [`79°`, `83°`, `49°`, `97°`], correctKey: "B" },
-
-  { id: 76, module: 2, domain: ADV, type: "mcq",
-    questionText: `The product (2<i>z</i> − 3)(<i>z</i> + 7) is zero. Which list includes every possible value of <i>z</i>?`,
-    image: null, options: [`7 and ` + F('2','3'), `7 and −` + F('3','2'), `−7 and ` + F('3','2'), `−7 and 3`], correctKey: "C" },
-
-  { id: 77, module: 2, domain: GEO, type: "gridin",
-    questionText: `A rectangular courtyard has a perimeter of 74 meters. Two opposite sides are each 14 meters long. How long, in meters, is each of the other two sides?`,
-    image: null, correctKey: "23" },
-
-  { id: 78, module: 2, domain: ALG, type: "mcq",
-    questionText: `A sensor converts temperature <i>T</i> into a dial reading <i>D</i> using <i>D</i> = 1.6(<i>T</i> − 8) + 3. If <i>T</i> rises by 7.5 units, by how many units does <i>D</i> rise?`,
-    image: null, options: [`12`, `4.7`, `15`, `7.5`], correctKey: "A" },
-
-  { id: 79, module: 2, domain: ADV, type: "mcq",
-    questionText: `Which monomial is equivalent to 6<i>a</i>(−4<i>a</i><sup>2</sup>) for all real values of <i>a</i>?`,
-    image: null, options: [`2<i>a</i><sup>3</sup>`, `−24<i>a</i><sup>2</sup>`, `−10<i>a</i><sup>2</sup>`, `−24<i>a</i><sup>3</sup>`], correctKey: "D" },
-
-  { id: 80, module: 2, domain: ALG, type: "mcq",
-    questionText: `Four glass panels have positive masses totaling 46 kilograms. Two of the panels weigh 11 kilograms and 14 kilograms. Which interval describes all possible masses <i>m</i>, in kilograms, of one of the two remaining panels?`,
-    image: null, options: [`0 ≤ <i>m</i> ≤ 21`, `0 &lt; <i>m</i> &lt; 25`, `0 &lt; <i>m</i> &lt; 21`, `11 &lt; <i>m</i> &lt; 14`], correctKey: "C" },
-
-  { id: 81, module: 2, domain: ALG, type: "mcq",
-    questionText: TBL([i_('x'), i_('y')], [['−4','23'],['0','15'],['2','11'],['6','3']]) + `Which equation represents the linear relationship in the table?`,
-    image: null, options: [`2<i>x</i> − <i>y</i> = 15`, `2<i>x</i> + <i>y</i> = 15`, `2<i>x</i> + <i>y</i> = 23`, `<i>x</i> + 2<i>y</i> = 15`], correctKey: "B" },
-
-  { id: 82, module: 2, domain: ADV, type: "mcq",
-    questionText: `The function <i>v</i>(<i>x</i>) = (9 − <i>x</i><sup>2</sup>)(<i>x</i> + 4) is restricted to −3 ≤ <i>x</i> ≤ 3. Which number cannot be an output of <i>v</i> on this interval?`,
-    image: null, options: [`−2`, `36`, `0`, `10`], correctKey: "A" },
-
-  { id: 83, module: 2, domain: ADV, type: "mcq",
-    questionText: `The graph shows approximate measurements of area <i>A</i> against scale factor <i>s</i>. Which model best describes the data over the displayed range?`,
-    image: FIG[83], options: [`<i>A</i> = 2<i>s</i>`, `<i>A</i> = 8<i>s</i>`, `<i>A</i> = 2<i>s</i><sup>2</sup>`, `<i>A</i> = <i>s</i><sup>2</sup> + 20`], correctKey: "C" },
-
-  { id: 84, module: 2, domain: ALG, type: "mcq",
-    questionText: `For which values of <i>x</i> is there at least one real number <i>y</i> satisfying both <i>y</i> ≥ <i>x</i> + 5 and <i>y</i> &lt; 17 − 2<i>x</i>?`,
-    image: null, options: [`<i>x</i> &gt; 4`, `<i>x</i> &lt; 12`, `<i>x</i> &lt; 4`, `<i>x</i> ≤ 4`], correctKey: "C" },
-
-  { id: 85, module: 2, domain: ADV, type: "gridin",
-    questionText: `What is the sum of all real solutions of |2<i>x</i> − 5| = <i>x</i> + 1?`,
-    image: null, correctKey: ["22/3", "7.333"] },
-
-  { id: 86, module: 2, domain: ADV, type: "mcq",
-    questionText: `The graph of <i>y</i> = <i>f</i>(<i>x</i>) contains the point (−2, 5). The function <i>h</i> is defined by <i>h</i>(<i>x</i>) = <i>f</i>(<i>x</i>) + 3. Which point must lie on the graph of <i>h</i>?`,
-    image: null, options: [`(−2, 8)`, `(1, 5)`, `(−2, 2)`, `(−5, 5)`], correctKey: "A" },
-
-  { id: 87, module: 2, domain: ALG, type: "mcq",
-    questionText: `A scale reading <i>r</i> and a dial setting <i>y</i> are related by 3 − <i>y</i> = 4<i>r</i>. When the reading is −6, what is the value of <i>y</i> − 2?`,
-    image: null, options: [`19`, `29`, `23`, `25`], correctKey: "D" },
-
-  { id: 88, module: 2, domain: GEO, type: "mcq",
-    questionText: `A wheel turns through an angle of 510°. What is the angle in radians?`,
-    image: null, options: [F('5<i>π</i>','6'), F('17<i>π</i>','3'), F('17<i>π</i>','6'), F('6<i>π</i>','17')], correctKey: "C" },
-
-  { id: 89, module: 2, domain: GEO, type: "mcq",
-    questionText: `A square display panel has side length 2.5<i>w</i> meters and area 225 square meters. If <i>w</i> is positive, what is its value?`,
-    image: null, options: [`15`, `36`, `6`, `90`], correctKey: "C" },
-
-  { id: 90, module: 2, domain: ADV, type: "mcq",
-    questionText: `A greenhouse starts with 320 liters of water in a reservoir. With no refills, <i>V</i>(<i>d</i>) = 320(0.85)<sup><i>d</i></sup> models the amount left after <i>d</i> days. Which interpretation of the point (2, 231.2) on the graph is correct?`,
-    image: null, options: [`Two days after the start, the model predicts that 231.2 liters remain.`, `The reservoir loses 231.2 liters in each two-day interval.`, `During the second day alone, 231.2 liters of water are used.`, `A total of 231.2 liters have been used by the end of two days.`], correctKey: "A" },
-
-  { id: 91, module: 2, domain: GEO, type: "mcq",
-    questionText: `A circle has equation <i>x</i><sup>2</sup> + 8<i>x</i> + <i>y</i><sup>2</sup> − 6<i>y</i> = 24. What is the length of its diameter?`,
-    image: null, options: [`7`, `49`, `10`, `14`], correctKey: "D" },
-
-  { id: 92, module: 2, domain: PSD, type: "mcq",
-    questionText: `Four recorded waiting times, in minutes, are 4, 7, 13, and 17. Which fifth waiting time would leave the median unchanged?`,
-    image: null, options: [`13`, `10`, `7`, `6`], correctKey: "B" },
-
-  { id: 93, module: 2, domain: ADV, type: "mcq",
-    questionText: `A scoring rule is <i>H</i>(<i>t</i>) = 3|<i>t</i> − 4| + 2. What score does the rule assign to <i>t</i> = −3?`,
-    image: null, options: [`−19`, `5`, `19`, `23`], correctKey: "D" },
-
-  { id: 94, module: 2, domain: ALG, type: "mcq",
-    questionText: `A system contains the equation 4<i>x</i> − 6<i>y</i> = 18. Which second equation would make the system have no solution?`,
-    image: null, options: [`4<i>x</i> − 3<i>y</i> = 18`, `2<i>x</i> − 3<i>y</i> = 5`, `2<i>x</i> − 3<i>y</i> = 9`, `2<i>x</i> + 3<i>y</i> = 9`], correctKey: "B" },
-
-  { id: 95, module: 2, domain: PSD, type: "mcq",
-    questionText: `Two wetlands were surveyed for nesting pairs. Marsh A had 2,880 pairs at a density of 48 pairs per square kilometer. Marsh B had 2,700 pairs at 75 pairs per square kilometer. The area of A was how many times the area of B?`,
-    image: null, options: [F('16','15'), F('25','16'), F('3','5'), F('5','3')], correctKey: "D" },
-
-  { id: 96, module: 2, domain: ADV, type: "mcq",
-    questionText: `In a recording studio, the energy remaining in a sound pulse is modeled by <i>E</i>(<i>t</i>) = 240(0.5)<sup><i>t</i>/8</sup>, in arbitrary units, <i>t</i> milliseconds after a note stops. Which statement correctly interprets <i>E</i>(24) = 30?`,
-    image: null, options: [`During each 8-millisecond interval, the pulse loses 30 units of energy.`, `After three 8-millisecond intervals, 30 units of energy remain.`, `In the first 24 milliseconds, the energy decreases by 30 units.`, `After 30 milliseconds, the pulse has lost 24 units of energy.`], correctKey: "B" },
-
-  { id: 97, module: 2, domain: ADV, type: "mcq",
+  { id: 39, module: 2, domain: ADV, type: "mcq",
     questionText: `Which of the following is a factor of 4<i>b</i><sup>2</sup>(<i>a</i> + 2) − 25(<i>a</i> + 2)<sup>3</sup>?`,
     image: null, options: [`2<i>b</i> − 5<i>a</i> + 10`, `4<i>b</i> − 25<i>a</i> − 50`, `2<i>b</i> − 5<i>a</i> − 10`, `2<i>b</i> − 5<i>a</i> − 2`], correctKey: "C" },
 
-  { id: 98, module: 2, domain: ADV, type: "mcq",
-    questionText: `For the graph of <i>y</i> = ` + F('4<i>x</i> − 20','<i>x</i> + 7') + `, which ordered pair is its <i>x</i>-intercept?`,
-    image: null, options: [`(5, 0)`, `(−7, 0)`, `(0, 5)`, `(0, −` + F('20','7') + `)`], correctKey: "A" },
+  { id: 40, module: 2, domain: ALG, type: "mcq",
+    questionText: `Four glass panels have positive masses totaling 46 kilograms. Two of the panels weigh 11 kilograms and 14 kilograms. Which interval describes all possible masses <i>m</i>, in kilograms, of one of the two remaining panels?`,
+    image: null, options: [`0 ≤ <i>m</i> ≤ 21`, `0 &lt; <i>m</i> &lt; 25`, `0 &lt; <i>m</i> &lt; 21`, `11 &lt; <i>m</i> &lt; 14`], correctKey: "C" },
 
-  { id: 99, module: 2, domain: ADV, type: "mcq",
+  { id: 41, module: 2, domain: GEO, type: "mcq",
+    questionText: `Triangle <i>WUV</i> has <i>WU</i> = <i>WV</i>. Point <i>D</i> on base ${OL('<i>UV</i>')} satisfies <i>UD</i> : <i>DV</i> = 3 : 5. From <i>D</i>, perpendiculars meet ${OL('<i>UW</i>')} at <i>E</i> and ${OL('<i>VW</i>')} at <i>F</i>. If <i>UE</i> = 9, what is <i>VF</i>?`,
+    image: FIG[58], options: [`15`, `24`, F('27','5'), `12`], correctKey: "A" },
+
+  { id: 42, module: 2, domain: ADV, type: "gridin",
+    questionText: `The line <i>y</i> = <i>mx</i> meets the parabola <i>y</i> = 2<i>x</i><sup>2</sup> + 18 at two distinct points. If <i>m</i> is a negative integer, what is the greatest possible value of <i>m</i>?`,
+    image: null, correctKey: "-13" },
+
+  { id: 43, module: 2, domain: ADV, type: "mcq",
     questionText: `Positive numbers <i>x</i> and <i>y</i> satisfy <i>x</i> &lt; <i>y</i>. If 5<i>xy</i> + 4<i>xt</i> − 9<i>yt</i> = 0, which expression must equal <i>t</i>?`,
     image: null, options: [F('5<i>xy</i>','9<i>y</i> − 4<i>x</i>'), F('5<i>xy</i>','4<i>x</i> − 9<i>y</i>'), F('9<i>y</i> − 4<i>x</i>','5<i>xy</i>'), F('5<i>xy</i>','9<i>y</i> + 4<i>x</i>')], correctKey: "A" },
 
-  { id: 100, module: 2, domain: ALG, type: "gridin",
-    questionText: EQ(F('3<i>b</i> − 2','5') + ` + ` + F('3<i>b</i> − 2','2') + ` = 21`) + `For a real number <i>b</i>, the given equation is true. What is the value of ` + NW('3<i>b</i> − 2') + `?`,
-    image: null, correctKey: "30" },
+  { id: 44, module: 2, domain: ADV, type: "gridin",
+    questionText: `What is the sum of all real solutions of |2<i>x</i> − 5| = <i>x</i> + 1?`,
+    image: null, correctKey: ["22/3", "7.333"] }
 
-  { id: 101, module: 2, domain: ALG, type: "mcq",
-    questionText: `The Fahrenheit and Celsius scales satisfy <i>F</i> = ` + F('9','5') + `<i>C</i> + 32. If a temperature falls by 25.2 degrees Fahrenheit, by how many degrees Celsius does it fall?`,
-    image: null, options: [`14`, `45.36`, `20`, `4`], correctKey: "A" },
-
-  { id: 102, module: 2, domain: ALG, type: "mcq",
-    questionText: `The equation <i>C</i>(<i>n</i>) = 48 + 7<i>n</i> gives the cost, in dollars, of preparing a laboratory and testing <i>n</i> soil samples. What does the 48 represent?`,
-    image: null, options: [`The number of samples covered by the preparation charge.`, `The cost charged for each soil sample after the first one.`, `The cost of preparing the laboratory before any samples are tested.`, `The largest possible number of samples tested in one session.`], correctKey: "C" },
-
-  { id: 103, module: 2, domain: ADV, type: "mcq",
-    questionText: `For a fading stage lamp, <i>L</i>(<i>t</i>) = 700(0.5)<sup><i>t</i>/6</sup> models the light output, in lumens, <i>t</i> seconds after dimming begins. Which statement expresses the meaning of <i>L</i>(12) = 175?`,
-    image: null, options: [`Twelve seconds after dimming begins, the lamp is expected to produce 175 lumens.`, `The lamp loses 175 lumens during every 12-second interval.`, `The lamp is expected to produce 12 lumens after 175 seconds.`, `The output falls by a total of 175 lumens during the first 12 seconds.`], correctKey: "A" },
-
-  { id: 104, module: 2, domain: ADV, type: "mcq",
-    questionText: `The larger root of <i>x</i><sup>2</sup> + 6<i>x</i> = 8 is equal to which expression?`,
-    image: null, options: [`−3 + ` + SQ('17'), `−3 − ` + SQ('17'), `−3 + ` + SQ('8'), `3 + ` + SQ('17')], correctKey: "A" },
-
-  { id: 105, module: 2, domain: PSD, type: "mcq",
-    questionText: `In a shipment, 35% of the baskets are woven from willow. The other 260 baskets are woven from reed. How many willow baskets are in the shipment?`,
-    image: null, options: [`400`, `91`, `169`, `140`], correctKey: "D" },
-
-  { id: 106, module: 2, domain: ALG, type: "mcq",
-    questionText: `Which equation has exactly the same solution as 4(2<i>x</i> − 3) + <i>x</i> = 3<i>x</i> + 6?`,
-    image: null, options: [`6<i>x</i> = 18`, `6<i>x</i> = −6`, `12<i>x</i> = 6`, `5<i>x</i> = 18`], correctKey: "A" },
-
-  { id: 107, module: 2, domain: ADV, type: "mcq",
-    questionText: TBL(['Input, ' + i_('x'), 'Output'], [['0','81'],['1','108'],['2','144'],['3','192']]) + `Assume the same pattern continues between every two successive integer inputs. Which description matches the table?`,
-    image: null, options: [`Linear decay, with a larger amount subtracted at each step.`, `Linear growth, with the same positive number added at each step.`, `Exponential decay, with each output equal to three-fourths of the previous output.`, `Exponential growth, with each output equal to four-thirds of the previous output.`], correctKey: "D" },
-
-  { id: 108, module: 2, domain: ALG, type: "gridin",
-    questionText: `At a rehearsal, the number of unused tickets after <i>t</i> groups arrive is modeled by <i>U</i>(<i>t</i>) = 72 − 4<i>t</i>. How many tickets are unused after the eleventh group arrives?`,
-    image: null, correctKey: "28" }
 ];
 
 
